@@ -1,0 +1,101 @@
+============================================================
+         WEB SECURITY SCANNER REPORT
+============================================================
+
+Target URL: https://example.com
+Scan Date: 2026-06-23 21:39:52
+Total Findings: 11
+
+----------------------------------------
+SEVERITY SUMMARY
+----------------------------------------
+  Critical: 0
+  High:     2
+  Medium:   3
+  Low:      6
+  Info:     0
+
+============================================================
+DETAILED FINDINGS
+============================================================
+
+Finding #1
+----------------------------------------
+  Severity: High
+  Type:     header
+  Issue:    Missing Content-Security-Policy header
+  URL:      https://example.com
+
+Finding #2
+----------------------------------------
+  Severity: High
+  Type:     header
+  Issue:    Missing Strict-Transport-Security header
+  URL:      https://example.com
+
+Finding #3
+----------------------------------------
+  Severity: Medium
+  Type:     header
+  Issue:    Missing X-Frame-Options header
+  URL:      https://example.com
+
+Finding #4
+----------------------------------------
+  Severity: Medium
+  Type:     header
+  Issue:    Missing X-Content-Type-Options header
+  URL:      https://example.com
+
+Finding #5
+----------------------------------------
+  Severity: Medium
+  Type:     ssl
+  Issue:    HSTS (HTTP Strict Transport Security) header is missing
+  URL:      https://example.com
+
+Finding #6
+----------------------------------------
+  Severity: Low
+  Type:     header
+  Issue:    Missing Referrer-Policy header
+  URL:      https://example.com
+
+Finding #7
+----------------------------------------
+  Severity: Low
+  Type:     header
+  Issue:    Missing Permissions-Policy header
+  URL:      https://example.com
+
+Finding #8
+----------------------------------------
+  Severity: Low
+  Type:     header
+  Issue:    Missing Cross-Origin-Opener-Policy header
+  URL:      https://example.com
+
+Finding #9
+----------------------------------------
+  Severity: Low
+  Type:     header
+  Issue:    Missing Cross-Origin-Embedder-Policy header
+  URL:      https://example.com
+
+Finding #10
+----------------------------------------
+  Severity: Low
+  Type:     header
+  Issue:    Missing Cross-Origin-Resource-Policy header
+  URL:      https://example.com
+
+Finding #11
+----------------------------------------
+  Severity: Low
+  Type:     info_disclosure
+  Issue:    Server header discloses technology: cloudflare
+  URL:      https://example.com
+
+============================================================
+End of Report
+============================================================

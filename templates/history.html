@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 { color: #333; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        tr:hover { background: #f5f5f5; }
+        .severity-count {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .critical-count { background: #dc3545; }
+        .high-count { background: #fd7e14; }
+        .medium-count { background: #ffc107; color: #333; }
+        .low-count { background: #17a2b8; }
+        .btn {
+            padding: 6px 12px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+        .btn:hover { background: #0056b3; }
+        .btn-danger {
+            background: #dc3545;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-danger:hover { background: #c82333; }
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+        .back-link {
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Scan History</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>URL</th>
+            <th>Critical</th>
+            <th>High</th>
+            <th>Medium</th>
+            <th>Low</th>
+            <th>Time</th>
+            <th>Actions</th>
+        </tr>
+        {% for scan in scans %}
+        <tr>
+            <td>{{ scan.id }}</td>
+            <td style="max-width: 300px; word-break: break-all;">{{ scan.target_url }}</td>
+            <td>
+                {% if scan.critical > 0 %}
+                <span class="severity-count critical-count">{{ scan.critical }}</span>
+                {% else %}-{% endif %}
+            </td>
+            <td>
+                {% if scan.high > 0 %}
+                <span class="severity-count high-count">{{ scan.high }}</span>
+                {% else %}-{% endif %}
+            </td>
+            <td>
+                {% if scan.medium > 0 %}
+                <span class="severity-count medium-count">{{ scan.medium }}</span>
+                {% else %}-{% endif %}
+            </td>
+            <td>
+                {% if scan.low > 0 %}
+                <span class="severity-count low-count">{{ scan.low }}</span>
+                {% else %}-{% endif %}
+            </td>
+            <td>{{ scan.scan_time.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>
+                <a href="/scan/{{ scan.id }}" class="btn btn-small">View</a>
+                <a href="/download/{{ scan.id }}" class="btn btn-small">Report</a>
+                <form method="POST" action="/delete/{{ scan.id }}" style="display:inline;" onsubmit="return confirm('Delete this scan?');">
+                    <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="8" style="text-align: center; padding: 30px;">No scans yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="back-link">
+        <a href="/">Back to Scanner</a>
+    </div>
+</div>
+</body>
+</html>

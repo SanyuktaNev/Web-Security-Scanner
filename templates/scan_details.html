@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan Details #{{ scan.id }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1, h2 { color: #333; }
+        .meta-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .meta-box p { margin: 5px 0; }
+        .summary-box {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .severity-badge {
+            padding: 8px 16px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+        }
+        .critical { background: #dc3545; }
+        .high { background: #fd7e14; }
+        .medium { background: #ffc107; color: #333; }
+        .low { background: #17a2b8; }
+        .info { background: #6c757d; }
+        
+        .finding-box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 5px solid #ccc;
+        }
+        .finding-box.critical { border-left-color: #dc3545; background: #f8d7da; }
+        .finding-box.high { border-left-color: #fd7e14; background: #fff3cd; }
+        .finding-box.medium { border-left-color: #ffc107; background: #fff3cd; }
+        .finding-box.low { border-left-color: #17a2b8; background: #d1ecf1; }
+        .finding-box.info { border-left-color: #6c757d; background: #e2e3e5; }
+        
+        .type-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #e9ecef;
+            border-radius: 3px;
+            font-size: 12px;
+            color: #495057;
+            margin-left: 10px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            margin-top: 20px;
+        }
+        .btn:hover { background: #0056b3; }
+        .btn-secondary { background: #6c757d; }
+        .btn-secondary:hover { background: #545b62; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Scan Details #{{ scan.id }}</h1>
+
+    <div class="meta-box">
+        <p><strong>Target URL:</strong> {{ scan.target_url }}</p>
+        <p><strong>Scan Time:</strong> {{ scan.scan_time.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+    </div>
+
+    <h2>Severity Summary</h2>
+    <div class="summary-box">
+        {% if scan.critical > 0 %}
+        <div class="severity-badge critical">Critical: {{ scan.critical }}</div>
+        {% endif %}
+        <div class="severity-badge high">High: {{ scan.high }}</div>
+        <div class="severity-badge medium">Medium: {{ scan.medium }}</div>
+        <div class="severity-badge low">Low: {{ scan.low }}</div>
+        {% if scan.info > 0 %}
+        <div class="severity-badge info">Info: {{ scan.info }}</div>
+        {% endif %}
+    </div>
+
+    <h2>Findings ({{ scan.findings|length }})</h2>
+    {% for finding in scan.findings %}
+    <div class="finding-box {{ finding.severity|lower }}">
+        <p>
+            <strong>Severity:</strong> 
+            <span class="severity-badge {{ finding.severity|lower }}">{{ finding.severity }}</span>
+            <span class="type-badge">{{ finding.finding_type }}</span>
+        </p>
+        <p><strong>Issue:</strong> {{ finding.issue }}</p>
+        <p><strong>URL:</strong> <a href="{{ finding.url }}" target="_blank">{{ finding.url }}</a></p>
+    </div>
+    {% else %}
+    <p>No findings for this scan.</p>
+    {% endfor %}
+
+    <a href="/history" class="btn btn-secondary">Back to History</a>
+    <a href="/download/{{ scan.id }}" class="btn">Download Report</a>
+    <a href="/" class="btn">New Scan</a>
+</div>
+</body>
+</html>
